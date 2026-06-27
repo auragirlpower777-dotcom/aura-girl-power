@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA Girl Power — Moda Fitness Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: #0d0d0d;
+  color: #F5F3EF;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+/* ── TOKENS ── */
+:root {
+  --preto:   #0d0d0d;
+  --preto2:  #141414;
+  --preto3:  #1c1c1c;
+  --ouro:    #C9A96E;
+  --ouro2:   #8C6B3E;
+  --ouro3:   #E8D4A8;
+  --branco:  #F5F3EF;
+  --areia:   #D4C5B0;
+  --cinza:   #7a7a7a;
+  --neon:    #AECB3A;
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans:  'Inter', system-ui, sans-serif;
+
+  --pad: clamp(24px, 5vw, 72px);
+}
+
+/* ── LOADER ── */
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--preto);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 18px;
+  transition: opacity .6s .1s, visibility .6s .1s;
+}
+#loader.out { opacity: 0; visibility: hidden; pointer-events: none; }
+.ld-ring {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 1px solid rgba(201,169,110,.18);
+  border-top-color: var(--ouro);
+  animation: spin 1s linear infinite;
+}
+.ld-name {
+  font-family: var(--font-serif);
+  font-size: 26px; letter-spacing: 10px; color: var(--ouro);
+  opacity: 0; animation: fadeUp .5s .35s forwards;
+}
+@keyframes spin  { to { transform: rotate(360deg); } }
+@keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+/* ── NAV ── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px var(--pad);
+  transition: background .35s, padding .25s, border-color .35s;
+  border-bottom: 1px solid transparent;
+}
+#nav.stuck {
+  background: rgba(13,13,13,.94);
+  backdrop-filter: blur(14px);
+  padding-top: 13px; padding-bottom: 13px;
+  border-bottom-color: rgba(201,169,110,.12);
+}
+.nav-brand {
+  display: flex; flex-direction: column; gap: 1px;
+  line-height: 1;
+}
+.nav-brand-name {
+  font-family: var(--font-serif);
+  font-size: 20px; font-weight: 700;
+  letter-spacing: 7px; color: var(--branco);
+}
+.nav-brand-sub {
+  font-size: 8px; letter-spacing: 4px;
+  color: var(--ouro); font-weight: 400;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 32px;
+}
+.nav-links a {
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--areia);
+  transition: color .2s; position: relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-3px; left:0;
+  width:0; height:1px; background:var(--ouro);
+  transition: width .25s;
+}
+.nav-links a:hover { color: var(--ouro); }
+.nav-links a:hover::after { width: 100%; }
+.nav-btn {
+  padding: 9px 22px;
+  border: 1px solid var(--ouro);
+  color: var(--ouro) !important;
+  font-size: 10px; letter-spacing: 2px;
+  transition: background .2s, color .2s !important;
+}
+.nav-btn::after { display:none !important; }
+.nav-btn:hover { background: var(--ouro); color: var(--preto) !important; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px var(--pad) 80px;
+  position: relative; overflow: hidden;
+}
+
+/* Moving grid */
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(201,169,110,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,169,110,.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  animation: gridMove 24s linear infinite;
+}
+@keyframes gridMove { to { background-position: 0 72px; } }
+
+/* Rays decoration – right side, vertically centered */
+.hero-deco {
+  position: absolute;
+  right: clamp(-80px, -4vw, -40px);
+  top: 50%; transform: translateY(-50%);
+  width: clamp(320px, 45vw, 640px);
+  aspect-ratio: 1/1;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-deco svg { width: 100%; height: 100%; }
+
+/* BG watermark */
+.hero-wm {
+  position: absolute; right: 0; bottom: -20px;
+  font-family: var(--font-serif);
+  font-size: clamp(120px, 22vw, 260px);
+  font-weight: 700; line-height: 1;
+  color: rgba(201,169,110,.025);
+  letter-spacing: -6px;
+  pointer-events: none; user-select: none;
+  z-index: 0;
+}
+
+/* Hero text stack */
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 680px;
+  display: flex; flex-direction: column; gap: 0;
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 28px;
+  opacity: 0; animation: fadeUp .6s 1.2s forwards;
+}
+.h-line { width: 28px; height: 1px; background: var(--ouro); flex-shrink: 0; }
+.h-eyebrow-txt {
+  font-size: 9px; letter-spacing: 5px;
+  color: var(--ouro); text-transform: uppercase; font-weight: 400;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(64px, 9.5vw, 116px);
+  font-weight: 700;
+  line-height: .92;
+  letter-spacing: -1px;
+  color: var(--branco);
+  margin-bottom: 8px;
+  opacity: 0; animation: fadeUp .7s 1.4s forwards;
+}
+.hero-title-em {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ouro);
+  line-height: .95;
+  opacity: 0; animation: fadeUp .7s 1.6s forwards;
+}
+/* Outline variant */
+.hero-title-outline {
+  display: block;
+  -webkit-text-stroke: 1px rgba(245,243,239,.55);
+  color: transparent;
+  line-height: .95;
+  opacity: 0; animation: fadeUp .7s 1.8s forwards;
+}
+
+.hero-desc {
+  margin-top: 36px;
+  font-size: 14px; color: var(--areia); line-height: 1.85;
+  max-width: 420px;
+  opacity: 0; animation: fadeUp .6s 2.0s forwards;
+}
+
+.hero-actions {
+  margin-top: 44px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp .6s 2.15s forwards;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-sans); font-size: 10px; font-weight: 500;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  cursor: pointer; transition: all .22s;
+  white-space: nowrap;
+}
+.btn-solid {
+  background: var(--ouro); color: var(--preto);
+  padding: 15px 36px; border: 1px solid var(--ouro);
+}
+.btn-solid:hover { background: var(--ouro3); border-color: var(--ouro3); transform: translateY(-2px); }
+.btn-solid svg { transition: transform .2s; }
+.btn-solid:hover svg { transform: translateX(4px); }
+.btn-outline {
+  background: transparent; color: var(--branco);
+  padding: 15px 36px; border: 1px solid rgba(245,243,239,.25);
+}
+.btn-outline:hover { border-color: var(--ouro); color: var(--ouro); }
+.btn-wpp {
+  background: #25D366; color: #fff;
+  padding: 15px 32px; border: 1px solid #25D366;
+  border-radius: 2px;
+}
+.btn-wpp:hover { background: #1ebe5d; border-color: #1ebe5d; transform: translateY(-2px); }
+
+/* Hero stats */
+.hero-stats {
+  margin-top: 64px;
+  display: flex; gap: 44px; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp .6s 2.3s forwards;
+}
+.h-stat {}
+.h-stat-n {
+  font-family: var(--font-serif);
+  font-size: 38px; font-weight: 400;
+  color: var(--ouro); line-height: 1;
+}
+.h-stat-l {
+  font-size: 9px; letter-spacing: 2px;
+  color: var(--cinza); text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Scroll cue */
+.hero-scroll {
+  position: absolute; right: var(--pad); bottom: 36px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0; animation: fadeUp .6s 2.5s forwards;
+}
+.hero-scroll span {
+  font-size: 8px; letter-spacing: 3px; color: var(--cinza);
+  writing-mode: vertical-lr;
+}
+.scroll-bar {
+  width: 1px; height: 52px;
+  background: linear-gradient(to bottom, var(--ouro), transparent);
+  animation: scrollPulse 1.8s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { opacity:.25; transform: scaleY(1); }
+  50%      { opacity:1;   transform: scaleY(.65); }
+}
+
+/* ── SECTIONS SHARED ── */
+.section {
+  padding: 112px var(--pad);
+}
+.section-alt { background: var(--preto2); }
+
+.eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px;
+}
+.eyebrow span {
+  font-size: 9px; letter-spacing: 5px;
+  color: var(--ouro); text-transform: uppercase;
+}
+.eyebrow::after {
+  content:''; flex:1; height:1px;
+  background: rgba(201,169,110,.15);
+}
+.s-title {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 600; line-height: 1.08;
+  color: var(--branco);
+}
+.s-title em { font-style: italic; color: var(--ouro); font-weight: 400; }
+.s-title i  { font-style: normal; display: block; font-weight: 700; }
+
+/* reveal */
+.rev {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.rev.on { opacity: 1; transform: none; }
+.rev.d1 { transition-delay: .1s; }
+.rev.d2 { transition-delay: .2s; }
+.rev.d3 { transition-delay: .3s; }
+.rev.d4 { transition-delay: .4s; }
+
+/* ── ESSÊNCIA ── */
+#essencia .inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+}
+.manifesto {
+  margin-top: 32px;
+  padding-left: 24px;
+  border-left: 1px solid var(--ouro2);
+}
+.manifesto p {
+  font-family: var(--font-serif);
+  font-size: 18px; font-weight: 400;
+  font-style: italic; color: var(--areia);
+  line-height: 1.9;
+}
+.manifesto p + p { margin-top: 14px; }
+
+/* Pilares */
+.pilares { display: flex; flex-direction: column; }
+.pilar {
+  display: grid; grid-template-columns: 44px 1fr;
+  gap: 18px; padding: 26px 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  position: relative; overflow: hidden;
+  transition: background .3s;
+}
+.pilar::before {
+  content:''; position:absolute; inset:0;
+  background: rgba(201,169,110,.04);
+  transform: translateX(-100%); transition: transform .4s;
+}
+.pilar:hover::before { transform: translateX(0); }
+.p-n {
+  font-family: var(--font-serif);
+  font-size: 12px; font-style: italic;
+  color: var(--ouro2); padding-top: 3px;
+}
+.p-title {
+  font-family: var(--font-serif);
+  font-size: 20px; font-weight: 600;
+  color: var(--branco); margin-bottom: 5px;
+}
+.p-desc { font-size: 13px; color: var(--cinza); line-height: 1.7; }
+
+/* ── DIFERENCIAIS ── */
+#diferenciais .diff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px; margin-top: 56px;
+  border: 1px solid rgba(201,169,110,.08);
+}
+.diff-card {
+  background: var(--preto2);
+  padding: 40px 30px;
+  transition: background .3s;
+  position: relative;
+}
+.diff-card:hover { background: #1a1a1a; }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(174,203,58,.07);
+  border: 1px solid rgba(174,203,58,.22);
+  color: var(--neon);
+  font-size: 9px; letter-spacing: 2px;
+  padding: 5px 12px; border-radius: 20px;
+  text-transform: uppercase; margin-bottom: 18px;
+}
+.pill::before {
+  content:''; width:5px; height:5px; border-radius:50%;
+  background: var(--neon);
+  animation: blink 1.6s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.3;} }
+.d-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(201,169,110,.07);
+  border: 1px solid rgba(201,169,110,.18);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px; color: var(--ouro);
+  transition: background .3s, border-color .3s;
+}
+.diff-card:hover .d-icon { background: rgba(201,169,110,.14); border-color: var(--ouro); }
+.d-title {
+  font-family: var(--font-serif);
+  font-size: 18px; font-weight: 600;
+  color: var(--branco); margin-bottom: 10px; line-height: 1.3;
+}
+.d-desc { font-size: 13px; color: var(--cinza); line-height: 1.75; }
+
+/* ── SPECS ── */
+#specs .inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+/* shirt visual */
+.shirt-wrap {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  height: 480px;
+}
+.ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(201,169,110,.1);
+  animation: ripple 4s ease-in-out infinite;
+}
+.ring:nth-child(1) { width:320px;height:320px;animation-delay:0s; }
+.ring:nth-child(2) { width:420px;height:420px;animation-delay:.9s; }
+.ring:nth-child(3) { width:500px;height:500px;animation-delay:1.8s; }
+@keyframes ripple {
+  0%,100% { opacity:.35; transform:scale(1); }
+  50%      { opacity:.7;  transform:scale(1.015); }
+}
+.shirt-svg-wrap {
+  position: relative; width: 240px; z-index: 2;
+}
+.shirt-shine {
+  position: absolute; top:0; left:-100%; width:55%; height:100%;
+  background: linear-gradient(90deg,transparent,rgba(201,169,110,.06),transparent);
+  animation: shine 3.5s ease-in-out infinite 1.2s;
+}
+@keyframes shine { 0%{left:-100%;} 60%,100%{left:150%;} }
+
+/* specs table */
+.specs-right { padding-top: 8px; }
+.specs-table { margin-top: 44px; }
+.sp-row {
+  display: grid; grid-template-columns: 150px 1fr;
+  gap: 16px; align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.sp-label {
+  font-size: 9px; letter-spacing: 2.5px;
+  color: var(--cinza); text-transform: uppercase;
+}
+.sp-val {
+  font-family: var(--font-serif);
+  font-size: 16px; color: var(--branco); line-height: 1.3;
+}
+.sp-val strong { color: var(--ouro); font-weight: 600; }
+
+/* ── PROCESSO ── */
+#processo { background: var(--preto); }
+.steps {
+  display: grid; grid-template-columns: repeat(5,1fr);
+  gap: 0; margin-top: 64px;
+  position: relative;
+}
+.steps::before {
+  content:''; position:absolute;
+  top: 27px; left:10%; right:10%; height:1px;
+  background: linear-gradient(90deg,transparent,var(--ouro2),var(--ouro),var(--ouro2),transparent);
+}
+.step {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; padding: 0 12px;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .5s, transform .5s;
+}
+.step.on { opacity:1; transform:none; }
+.step-c {
+  width: 55px; height: 55px; border-radius: 50%;
+  background: var(--preto2);
+  border: 1px solid var(--ouro2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 18px; color: var(--ouro);
+  margin-bottom: 20px; position: relative; z-index: 2;
+  transition: background .25s, border-color .25s;
+}
+.step:hover .step-c { background: rgba(201,169,110,.1); border-color: var(--ouro); }
+.step-title {
+  font-family: var(--font-serif);
+  font-size: 16px; font-weight: 600;
+  color: var(--branco); margin-bottom: 8px;
+}
+.step-desc { font-size: 11.5px; color: var(--cinza); line-height: 1.65; }
+
+/* ── ATACADO ── */
+#atacado { background: var(--preto2); text-align: center; }
+.price-grid {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 14px; margin-top: 56px;
+  max-width: 880px; margin-left: auto; margin-right: auto;
+}
+.pc {
+  background: var(--preto3);
+  border: 1px solid rgba(255,255,255,.06);
+  padding: 36px 20px; text-align: center;
+  transition: border-color .25s, transform .25s;
+  position: relative;
+}
+.pc:hover { border-color: rgba(201,169,110,.35); transform: translateY(-3px); }
+.pc.star { background: var(--preto2); border-color: var(--ouro); }
+.pc.star::before {
+  content:'MAIS PEDIDO';
+  position:absolute; top:-10px; left:50%; transform:translateX(-50%);
+  background:var(--ouro); color:var(--preto);
+  font-size:8px; letter-spacing:2px; padding:3px 12px;
+  font-family:var(--font-sans); font-weight:500; white-space:nowrap;
+}
+.pc-label { font-size:9px; letter-spacing:3px; color:var(--cinza); text-transform:uppercase; margin-bottom:12px; }
+.pc-qty {
+  font-family:var(--font-serif);
+  font-size:30px; font-weight:700;
+  color:var(--branco); line-height:1; margin-bottom:3px;
+}
+.pc-pcs { font-size:10px; color:var(--cinza); margin-bottom:20px; }
+.pc-div { width:32px; height:1px; background:var(--ouro2); margin:0 auto 20px; }
+.pc.star .pc-div { background:var(--ouro); }
+.pc-price {
+  font-family:var(--font-serif);
+  font-size:24px; color:var(--ouro); font-weight:600;
+}
+.pc.star .pc-price { font-size:30px; }
+.pc-unit { font-size:9px; color:var(--cinza); margin-top:5px; }
+
+.conds {
+  margin-top: 40px;
+  display: flex; flex-wrap:wrap; justify-content:center; gap:20px;
+}
+.cond {
+  display:flex; align-items:center; gap:7px;
+  font-size:11px; color:var(--cinza);
+}
+.cond-dot { width:4px; height:4px; border-radius:50%; background:var(--ouro2); flex-shrink:0; }
+
+/* ── CATÁLOGO CTA ── */
+#catalogo {
+  background: var(--preto);
+  padding: 112px var(--pad);
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-rings {
+  position:absolute; top:50%; left:50%;
+  pointer-events:none;
+}
+.cta-ring {
+  position:absolute; border-radius:50%;
+  border:1px solid rgba(201,169,110,.07);
+  transform:translate(-50%,-50%);
+  animation: ctaRing 7s ease-out infinite;
+}
+.cta-ring:nth-child(1){width:300px;height:300px;animation-delay:0s;}
+.cta-ring:nth-child(2){width:520px;height:520px;animation-delay:1.8s;}
+.cta-ring:nth-child(3){width:740px;height:740px;animation-delay:3.6s;}
+.cta-ring:nth-child(4){width:960px;height:960px;animation-delay:5.4s;}
+@keyframes ctaRing {
+  0%  { opacity:0; transform:translate(-50%,-50%) scale(.85); }
+  25% { opacity:.55; }
+  100%{ opacity:0; transform:translate(-50%,-50%) scale(1.05); }
+}
+.cta-inner { position:relative; z-index:2; max-width:600px; margin:0 auto; }
+.cta-eyebrow {
+  font-size:9px; letter-spacing:5px; color:var(--ouro);
+  text-transform:uppercase; margin-bottom:20px;
+}
+.cta-title {
+  font-family: var(--font-serif);
+  font-size: clamp(44px,6.5vw,84px);
+  font-weight: 700; line-height: 1;
+  color: var(--branco); margin-bottom: 10px;
+}
+.cta-title em { font-style:italic; color:var(--ouro); font-weight:400; display:block; }
+.cta-sub {
+  font-size:14px; color:var(--areia);
+  line-height:1.85; margin-bottom:48px;
+  max-width:480px; margin-left:auto; margin-right:auto;
+}
+.cta-phone {
+  font-family:var(--font-serif);
+  font-size:22px; color:var(--ouro);
+  margin-bottom:32px; letter-spacing:2px;
+}
+.cta-phone span { font-size:13px; color:var(--cinza); font-family:var(--font-sans); letter-spacing:1px; display:block; margin-bottom:6px; }
+.cta-actions { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--preto2);
+  border-top:1px solid rgba(201,169,110,.1);
+  padding:44px var(--pad);
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:20px;
+}
+.f-brand { display:flex; flex-direction:column; gap:2px; }
+.f-name {
+  font-family:var(--font-serif);
+  font-size:17px; font-weight:700;
+  letter-spacing:7px; color:var(--branco);
+}
+.f-sub { font-size:8px; letter-spacing:4px; color:var(--ouro); }
+.f-copy { font-size:11px; color:var(--cinza); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:860px){
+  .nav-links { display:none; }
+  #essencia .inner, #specs .inner { grid-template-columns:1fr; gap:48px; }
+  .shirt-wrap { height:280px; }
+  .ring:nth-child(3){ display:none; }
+  .steps { grid-template-columns:1fr; }
+  .steps::before { display:none; }
+  .step { flex-direction:row; text-align:left; gap:18px; padding:0 0 28px; }
+  .step-c { margin-bottom:0; flex-shrink:0; }
+  #diferenciais .diff-grid { grid-template-columns:1fr; }
+  .price-grid { grid-template-columns:1fr 1fr; }
+  footer { flex-direction:column; text-align:center; }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-ring"></div>
+  <div class="ld-name">AURA</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-brand">
+    <span class="nav-brand-name">AURA</span>
+    <span class="nav-brand-sub">Girl Power</span>
+  </a>
+  <div class="nav-links">
+    <a href="#essencia">Essência</a>
+    <a href="#diferenciais">Diferenciais</a>
+    <a href="#specs">Coleção</a>
+    <a href="#atacado">Atacado</a>
+    <a href="#catalogo" class="nav-btn btn">Catálogo</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+
+  <!-- Raios decorativos -->
+  <div class="hero-deco">
+    <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g id="rg" style="transform-origin:300px 300px">
+        <!-- 32 raios -->
+        <line x1="300" y1="300" x2="300" y2="48"  stroke="#C9A96E" stroke-width=".9" stroke-opacity=".4"/>
+        <line x1="300" y1="300" x2="300" y2="62"  stroke="#C9A96E" stroke-width=".5" stroke-opacity=".18" transform="rotate(11.25 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".8" stroke-opacity=".35" transform="rotate(22.5 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="62"  stroke="#C9A96E" stroke-width=".5" stroke-opacity=".18" transform="rotate(33.75 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".8" stroke-opacity=".35" transform="rotate(45 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="62"  stroke="#C9A96E" stroke-width=".5" stroke-opacity=".18" transform="rotate(56.25 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".8" stroke-opacity=".3"  transform="rotate(67.5 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="62"  stroke="#C9A96E" stroke-width=".5" stroke-opacity=".15" transform="rotate(78.75 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".8" stroke-opacity=".3"  transform="rotate(90 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="62"  stroke="#C9A96E" stroke-width=".5" stroke-opacity=".15" transform="rotate(101.25 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".8" stroke-opacity=".28" transform="rotate(112.5 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="62"  stroke="#C9A96E" stroke-width=".5" stroke-opacity=".13" transform="rotate(123.75 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".8" stroke-opacity=".28" transform="rotate(135 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="62"  stroke="#C9A96E" stroke-width=".5" stroke-opacity=".13" transform="rotate(146.25 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".8" stroke-opacity=".25" transform="rotate(157.5 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="62"  stroke="#C9A96E" stroke-width=".5" stroke-opacity=".12" transform="rotate(168.75 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".8" stroke-opacity=".25" transform="rotate(180 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".7" stroke-opacity=".22" transform="rotate(202.5 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".7" stroke-opacity=".22" transform="rotate(225 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".7" stroke-opacity=".2"  transform="rotate(247.5 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".7" stroke-opacity=".2"  transform="rotate(270 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".7" stroke-opacity=".2"  transform="rotate(292.5 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".7" stroke-opacity=".2"  transform="rotate(315 300 300)"/>
+        <line x1="300" y1="300" x2="300" y2="50"  stroke="#C9A96E" stroke-width=".7" stroke-opacity=".2"  transform="rotate(337.5 300 300)"/>
+        <!-- Círculos -->
+        <circle cx="300" cy="300" r="100" stroke="#C9A96E" stroke-width=".5" stroke-opacity=".2"  fill="none"/>
+        <circle cx="300" cy="300" r="160" stroke="#C9A96E" stroke-width=".4" stroke-opacity=".14" fill="none"/>
+        <circle cx="300" cy="300" r="230" stroke="#C9A96E" stroke-width=".3" stroke-opacity=".09" fill="none"/>
+        <!-- Centro -->
+        <circle cx="300" cy="300" r="5"  fill="#C9A96E" fill-opacity=".85"/>
+        <circle cx="300" cy="300" r="16" stroke="#C9A96E" stroke-width=".5" fill="none" stroke-opacity=".45"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-wm">2026</div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="h-line"></div>
+      <span class="h-eyebrow-txt">Moda Fitness Premium · Coleção Fundadora 2026</span>
+    </div>
+
+    <h1 class="hero-title">
+      AURA
+      <em class="hero-title-em">Girl Power</em>
+      <span class="hero-title-outline">FITNESS</span>
+    </h1>
+
+    <p class="hero-desc">
+      Para mulheres que treinam com intenção.<br>
+      Cada peça é a extensão da sua disciplina.
+    </p>
+
+    <div class="hero-actions">
+      <a href="https://wa.me/5588921823806?text=Ol%C3%A1!%20Quero%20receber%20o%20cat%C3%A1logo%20da%20AURA%20Girl%20Power!" class="btn btn-solid" target="_blank">
+        Receber catálogo
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+          <path d="M2.5 7.5h10M9 4l3.5 3.5L9 11" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="#essencia" class="btn btn-outline">Conhecer a marca</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="h-stat">
+        <div class="h-stat-n" id="c1">0</div>
+        <div class="h-stat-l">g/m² algodão</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-n" id="c2">0</div>
+        <div class="h-stat-l">dias de produção</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-n">100<small style="font-size:20px">%</small></div>
+        <div class="h-stat-l">Nacional</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ESSÊNCIA -->
+<section id="essencia" class="section section-alt">
+  <div class="inner">
+    <div>
+      <div class="eyebrow rev"><span>Nossa Essência</span></div>
+      <h2 class="s-title rev d1">
+        Força que vai<br>além dos
+        <em>músculos.</em>
+      </h2>
+      <div class="manifesto rev d2">
+        <p>Acreditamos que força não está apenas nos músculos.</p>
+        <p>Está na disciplina. Na coragem de começar. Na constância de continuar.</p>
+        <p>Na mulher que escolhe evoluir todos os dias. Essa é a AURA Girl Power.</p>
+      </div>
+    </div>
+    <div class="pilares">
+      <div class="pilar rev">
+        <span class="p-n">01</span>
+        <div>
+          <div class="p-title">Disciplina</div>
+          <p class="p-desc">A base de tudo que construímos. Cada costura, cada estampa, cada escolha de material.</p>
+        </div>
+      </div>
+      <div class="pilar rev d1">
+        <span class="p-n">02</span>
+        <div>
+          <div class="p-title">Coragem</div>
+          <p class="p-desc">Para começar mesmo sem certeza. Para aparecer, para se mover, para ocupar espaço.</p>
+        </div>
+      </div>
+      <div class="pilar rev d2">
+        <span class="p-n">03</span>
+        <div>
+          <div class="p-title">Constância</div>
+          <p class="p-desc">O que separa quem sonha de quem conquista. Treino após treino, peça após peça.</p>
+        </div>
+      </div>
+      <div class="pilar rev d3">
+        <span class="p-n">04</span>
+        <div>
+          <div class="p-title">Evolução</div>
+          <p class="p-desc">Cada treino é um passo adiante. Sua AURA cresce com você.</p>
+        </div>
+      </div>
+      <div class="pilar rev d4">
+        <span class="p-n">05</span>
+        <div>
+          <div class="p-title">Identidade</div>
+          <p class="p-desc">Sua aura é única. Mostre-a. A AURA Girl Power existe para isso.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais" class="section">
+  <div class="eyebrow rev"><span>Diferenciais</span></div>
+  <h2 class="s-title rev d1">O que torna a AURA <em>única.</em></h2>
+
+  <div class="diff-grid">
+    <div class="diff-card rev">
+      <div class="pill">Performance</div>
+      <div class="d-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        </svg>
+      </div>
+      <div class="d-title">Semi Cropped Oversized</div>
+      <p class="d-desc">Modelagem desenvolvida para valorizar qualquer corpo com liberdade total de movimento durante o treino.</p>
+    </div>
+
+    <div class="diff-card rev d1">
+      <div class="d-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <div class="d-title">Algodão Premium 165 g/m²</div>
+      <p class="d-desc">Textura macia, toque agradável e durabilidade superior. Malha desenvolvida para alto desempenho.</p>
+    </div>
+
+    <div class="diff-card rev d2">
+      <div class="pill">Exclusivo</div>
+      <div class="d-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </div>
+      <div class="d-title">Estampa DTF Premium</div>
+      <p class="d-desc">Estampas exclusivas da coleção AURA com alta definição, cores vivas e durabilidade estendida.</p>
+    </div>
+
+    <div class="diff-card rev d1">
+      <div class="d-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="d-title">Gola Canelada Reforçada</div>
+      <p class="d-desc">Estrutura que mantém o formato lavagem após lavagem. Projetada para durar tanto quanto sua determinação.</p>
+    </div>
+
+    <div class="diff-card rev d2">
+      <div class="d-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <div class="d-title">Produção Nacional</div>
+      <p class="d-desc">Fabricado no Brasil com controle total de qualidade em cada etapa. Do corte ao acabamento final.</p>
+    </div>
+
+    <div class="diff-card rev d3">
+      <div class="pill">Sob encomenda</div>
+      <div class="d-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="d-title">Entrega conforme localidade</div>
+      <p class="d-desc">Cada peça produzida com intenção. Sem estoque parado. Produção iniciada após confirmação do pedido.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<style>
+/* Specs — full width single col */
+#specs .inner { grid-template-columns: 1fr !important; gap: 0 !important; }
+.specs-quote-block {
+  border-left: 2px solid var(--ouro);
+  padding: 48px 56px;
+  background: linear-gradient(135deg, rgba(201,169,110,.06) 0%, transparent 60%);
+  margin-bottom: 64px;
+  position: relative; overflow: hidden;
+}
+.specs-quote-block::before {
+  content: '\201C';
+  position: absolute; top: -10px; left: 36px;
+  font-family: var(--font-serif);
+  font-size: 160px; line-height: 1;
+  color: rgba(201,169,110,.08);
+  pointer-events: none; user-select: none;
+}
+.specs-q-tag {
+  font-size: 9px; letter-spacing: 5px; color: var(--ouro);
+  text-transform: uppercase; margin-bottom: 20px; display: block;
+}
+.specs-q-text {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.5vw, 44px);
+  font-weight: 400; font-style: italic;
+  color: var(--branco); line-height: 1.35;
+  margin-bottom: 24px;
+}
+.specs-q-text strong {
+  font-style: normal; font-weight: 700; color: var(--ouro);
+}
+.specs-q-sub {
+  font-size: 14px; color: var(--areia); line-height: 1.8; max-width: 520px;
+}
+/* specs table in 2 cols */
+.specs-table-2col {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px;
+}
+@media(max-width:640px){ .specs-table-2col { grid-template-columns:1fr; } }
+</style>
+
+<section id="specs" class="section section-alt">
+  <div class="inner">
+    <div>
+      <div class="eyebrow rev"><span>Ficha Técnica</span></div>
+      <h2 class="s-title rev d1" style="margin-bottom:48px;">
+        A roupa que respeita<br>o nível da sua
+        <em>entrega.</em>
+      </h2>
+
+      <div class="specs-quote-block rev d2">
+        <span class="specs-q-tag">Por que investir na AURA</span>
+        <p class="specs-q-text">
+          Quem treina sério merece<br>
+          uma roupa que <strong>acompanhe.</strong>
+        </p>
+        <p class="specs-q-sub">
+          Cada detalhe da AURA foi pensado para quem não faz concessão — nem no treino, nem no que veste. Algodão premium, estampa que não desbota, modelagem que cai certo. Investir na AURA é investir na mulher que você já está se tornando.
+        </p>
+      </div>
+
+      <div class="specs-table specs-table-2col">
+        <div class="sp-row rev">
+          <span class="sp-label">Material</span>
+          <span class="sp-val"><strong>100%</strong> Algodão</span>
+        </div>
+        <div class="sp-row rev d1">
+          <span class="sp-label">Gramatura</span>
+          <span class="sp-val"><strong>165</strong> g/m²</span>
+        </div>
+        <div class="sp-row rev d2">
+          <span class="sp-label">Modelagem</span>
+          <span class="sp-val">Semi Cropped <strong>Oversized</strong></span>
+        </div>
+        <div class="sp-row rev d3">
+          <span class="sp-label">Manga</span>
+          <span class="sp-val"><strong>Oversized</strong> · Drop Shoulder</span>
+        </div>
+        <div class="sp-row rev">
+          <span class="sp-label">Gola</span>
+          <span class="sp-val">Canelada <strong>Reforçada</strong></span>
+        </div>
+        <div class="sp-row rev d1">
+          <span class="sp-label">Estampa</span>
+          <span class="sp-val">DTF <strong>Premium</strong> · Exclusiva</span>
+        </div>
+        <div class="sp-row rev d2">
+          <span class="sp-label">Produção</span>
+          <span class="sp-val">Sob encomenda · <strong>Nacional</strong></span>
+        </div>
+        <div class="sp-row rev d3">
+          <span class="sp-label">Entrega</span>
+          <span class="sp-val">Conforme sua <strong>localidade</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo" class="section">
+  <div class="eyebrow rev"><span>Como Funciona</span></div>
+  <h2 class="s-title rev d1">Do pedido à sua <em>entrega.</em></h2>
+  <div class="steps" id="steps">
+    <div class="step">
+      <div class="step-c">1</div>
+      <div>
+        <div class="step-title">Pedido</div>
+        <p class="step-desc">Você confirma o pedido com pagamento antecipado. Mínimo 10 peças.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-c">2</div>
+      <div>
+        <div class="step-title">Produção</div>
+        <p class="step-desc">Iniciamos após confirmação. Cada peça com total atenção ao detalhe.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-c">3</div>
+      <div>
+        <div class="step-title">Estampa</div>
+        <p class="step-desc">Aplicação DTF exclusiva com altíssima definição e cores permanentes.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-c">4</div>
+      <div>
+        <div class="step-title">Acabamento</div>
+        <p class="step-desc">Conferência e controle de qualidade em cada peça antes do envio.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-c">5</div>
+      <div>
+        <div class="step-title">Envio</div>
+        <p class="step-desc">Prazo conforme sua localidade. Frete por conta do comprador.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATACADO -->
+<section id="atacado" class="section section-alt" style="text-align:center;">
+  <div class="eyebrow rev" style="justify-content:center;"><span>Tabela de Atacado</span></div>
+  <h2 class="s-title rev d1">Pedido mínimo: <em>10 peças.</em></h2>
+
+  <div class="price-grid">
+    <div class="pc rev">
+      <p class="pc-label">Quantidade</p>
+      <p class="pc-qty">10–19</p>
+      <p class="pc-pcs">peças</p>
+      <div class="pc-div"></div>
+      <p class="pc-price">R$ 39,90</p>
+      <p class="pc-unit">por unidade</p>
+    </div>
+    <div class="pc rev d1">
+      <p class="pc-label">Quantidade</p>
+      <p class="pc-qty">20–49</p>
+      <p class="pc-pcs">peças</p>
+      <div class="pc-div"></div>
+      <p class="pc-price">R$ 37,90</p>
+      <p class="pc-unit">por unidade</p>
+    </div>
+    <div class="pc star rev d2">
+      <p class="pc-label">Quantidade</p>
+      <p class="pc-qty">50–99</p>
+      <p class="pc-pcs">peças</p>
+      <div class="pc-div"></div>
+      <p class="pc-price">R$ 35,90</p>
+      <p class="pc-unit">por unidade</p>
+    </div>
+    <div class="pc rev d3">
+      <p class="pc-label">Quantidade</p>
+      <p class="pc-qty">100+</p>
+      <p class="pc-pcs">peças</p>
+      <div class="pc-div"></div>
+      <p class="pc-price" style="font-size:17px;line-height:1.3;">Sob orçamento</p>
+      <p class="pc-unit">entre em contato</p>
+    </div>
+  </div>
+
+  <div class="conds rev">
+    <div class="cond"><span class="cond-dot"></span>Produção sob encomenda</div>
+    <div class="cond"><span class="cond-dot"></span>Pagamento antecipado</div>
+    <div class="cond"><span class="cond-dot"></span>Estampas exclusivas AURA</div>
+    <div class="cond"><span class="cond-dot"></span>Etiqueta personalizada disponível</div>
+    <div class="cond"><span class="cond-dot"></span>Grade de tamanhos livre</div>
+  </div>
+</section>
+
+<!-- CATÁLOGO CTA -->
+<section id="catalogo">
+  <div class="cta-rings">
+    <div class="cta-ring"></div>
+    <div class="cta-ring"></div>
+    <div class="cta-ring"></div>
+    <div class="cta-ring"></div>
+  </div>
+  <div class="cta-inner rev">
+    <p class="cta-eyebrow">Receba o Catálogo</p>
+    <h2 class="cta-title">
+      Juntas,<br>
+      mais <em>forte.</em>
+    </h2>
+    <p class="cta-sub">
+      Estamos construindo uma comunidade de lojas que acreditam no poder da moda fitness feminina. Receba o catálogo completo da coleção atual pelo WhatsApp e conheça todas as peças.
+    </p>
+    <div class="cta-phone">
+      <span>WhatsApp</span>
+      (88) 92182-3806
+    </div>
+    <div class="cta-actions">
+      <a href="https://wa.me/5588921823806?text=Ol%C3%A1!%20Quero%20receber%20o%20cat%C3%A1logo%20da%20AURA%20Girl%20Power!" target="_blank" class="btn btn-wpp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+        </svg>
+        Falar no WhatsApp
+      </a>
+      <a href="#atacado" class="btn btn-outline">Ver tabela de preços</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">
+    <span class="f-name">AURA</span>
+    <span class="f-sub">Girl Power · Moda Fitness</span>
+  </div>
+  <p class="f-copy">© 2026 AURA Girl Power. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('out'), 1600);
+});
+
+// Nav stuck
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('stuck', window.scrollY > 36);
+}, { passive: true });
+
+// Rotate rays
+const rg = document.getElementById('rg');
+let angle = 0;
+(function tick() {
+  angle += 0.035;
+  if (rg) rg.setAttribute('transform', `rotate(${angle} 300 300)`);
+  requestAnimationFrame(tick);
+})();
+
+// Counters
+function counter(el, target, dur) {
+  const start = performance.now();
+  (function step(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.firstChild.textContent = Math.round(ease * target);
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+setTimeout(() => {
+  const c1 = document.getElementById('c1');
+  const c2 = document.getElementById('c2');
+  if (c1) counter(c1, 165, 1600);
+  if (c2) counter(c2, 10, 1200);
+}, 2200);
+
+// Reveal on scroll
+const revEls = document.querySelectorAll('.rev');
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+revEls.forEach(el => ro.observe(el));
+
+// Steps stagger
+const stepsEl = document.getElementById('steps');
+const stepItems = stepsEl ? stepsEl.querySelectorAll('.step') : [];
+const so = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    stepItems.forEach((s, i) => setTimeout(() => s.classList.add('on'), i * 110));
+    so.disconnect();
+  }
+}, { threshold: 0.15 });
+if (stepsEl) so.observe(stepsEl);
+
+// Parallax hero decorations
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const deco = document.querySelector('.hero-deco');
+  const wm   = document.querySelector('.hero-wm');
+  if (deco) deco.style.transform = `translateY(calc(-50% + ${y * 0.12}px))`;
+  if (wm)   wm.style.transform   = `translateY(${y * 0.06}px)`;
+}, { passive: true });
+</script>
+</body>
+</html>
